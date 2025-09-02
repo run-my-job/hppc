@@ -1,29 +1,21 @@
 name: On Commit Checks
 
-on: 
-  pull_request:
-    branches:
-      - master
-
-  push:
-    branches:
-      - master
-      
+on: push
 permissions:
   contents: read
 
 jobs:
   tests:
     name: gradle check (JDK ${{ matrix.java }} on ${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
+    runs-on: puzl-ubuntu-latest
 
     permissions:
       contents: read
-    
+
     strategy:
       matrix:
-        os: [ ubuntu-latest ]
-        java: [ '11', '21' ]
+        os: [ubuntu-latest]
+        java: ['11', '21']
 
     steps:
       - name: Git checkout
